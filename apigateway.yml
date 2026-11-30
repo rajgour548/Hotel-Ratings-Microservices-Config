@@ -10,6 +10,9 @@ spring:
      port: 6379 
   cloud:
     gateway:
+      httpclient:
+        connect-timeout: 2000
+        response-timeout: 5s
       default-filters:
         - name: RequestRateLimiter
           args:
