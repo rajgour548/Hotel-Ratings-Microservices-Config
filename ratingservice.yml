@@ -46,7 +46,9 @@ resilience4j:
         slidingWindowType: COUNT_BASED
 
   retry:
-    instances:
-      userServiceRetry:
-        max-attempts: 3
-        wait-duration: 1s      
+  instances:
+    userServiceRetry:
+      max-attempts: 3
+      wait-duration: 1s
+      ignore-exceptions:
+        - org.springframework.web.client.HttpClientErrorException 
