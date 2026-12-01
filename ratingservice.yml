@@ -1,9 +1,8 @@
+server:
+  port: 8082
 spring:
   application:
     name: RATINGSERVICE
-
-server:
-  port: 8082
 
 eureka:
   instance:
