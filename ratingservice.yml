@@ -3,7 +3,6 @@ server:
 spring:
   application:
     name: RATINGSERVICE
-
 eureka:
   instance:
     prefer-ip-address: true
