@@ -44,11 +44,32 @@ resilience4j:
         permittedNumberOfCallsInHalfOpenState: 3
         slidingWindowSize: 6
         slidingWindowType: COUNT_BASED
+        ignore-exceptions:
+          - org.springframework.web.client.HttpClientErrorException
+
+      hotelServiceBreaker:
+        registerHealthIndicator: true
+        eventConsumerBufferSize: 10
+        failureRateThreshold: 50
+        minimumNumberOfCalls: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 6s
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowSize: 6
+        slidingWindowType: COUNT_BASED
+        ignore-exceptions:
+          - org.springframework.web.client.HttpClientErrorException
 
   retry:
-  instances:
-    userServiceRetry:
-      max-attempts: 3
-      wait-duration: 1s
-      ignore-exceptions:
-        - org.springframework.web.client.HttpClientErrorException 
+    instances:
+      userServiceRetry:
+        max-attempts: 3
+        wait-duration: 1s
+        ignore-exceptions:
+          - org.springframework.web.client.HttpClientErrorException
+
+      hotelServiceRetry:
+        max-attempts: 3
+        wait-duration: 1s
+        ignore-exceptions:
+          - org.springframework.web.client.HttpClientErrorException
